@@ -24,10 +24,26 @@ jobs:
       - name: Configurar Pages
         uses: actions/configure-pages@v6
 
+      # Copia solo lo que debe ser público: fuera archivos internos,
+      # páginas antiguas y fotos originales sin optimizar.
+      - name: Preparar sitio
+        run: |
+          mkdir _site
+          rsync -a ./ _site/ \
+            --exclude='_site' \
+            --exclude='.git*' \
+            --exclude='.github' \
+            --exclude='.claude' \
+            --exclude='.htmlhintrc' \
+            --exclude='README.md' \
+            --exclude='indexvieja.html' \
+            --exclude='fotos cofonta/DSC_0664c.jpg' \
+            --exclude='fotos cofonta/DSC_1290b.JPG'
+
       - name: Subir artefacto
         uses: actions/upload-pages-artifact@v5
         with:
-          path: .
+          path: _site
 
   deploy:
     needs: build
