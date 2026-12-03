@@ -4,9 +4,14 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Ubicación Oficina — COFONTA®</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:wght@300;400;500&family=DM+Serif+Display:ital@1&display=swap" rel="stylesheet">
+  <meta name="description" content="Oficina de administración de COFONTA en Tacoronte (Tenerife): C/ Las Higueras, 8, Local 4. Dirección, teléfono, horario y cómo llegar.">
+  <link rel="canonical" href="https://cofonta.com/mapaoficina.html">
+  <link rel="stylesheet" href="fonts/fonts.css">
   <link rel="stylesheet" href="styles-maps.css">
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png?v=2">
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png?v=2">
+  <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png?v=2">
+  <link rel="manifest" href="/site.webmanifest?v=2">
 </head>
 <body>
 
@@ -30,11 +35,12 @@
 <div class="main">
 
   <div class="map-container">
-    <iframe
-      src="https://maps.google.com/maps?q=Calle+Las+Higueras+8,+38350+Tacoronte,+Tenerife,+Espa%C3%B1a&output=embed&z=17&hl=es"
-      allowfullscreen loading="lazy"
-      title="Mapa oficina COFONTA en Tacoronte">
-    </iframe>
+    <div class="map-consent" data-map-src="https://maps.google.com/maps?q=Calle+Las+Higueras+8,+38350+Tacoronte,+Tenerife,+Espa%C3%B1a&output=embed&z=17&hl=es" data-map-title="Mapa oficina COFONTA en Tacoronte">
+      <p class="map-consent-title">Mapa de Google Maps</p>
+      <p>Para mostrar el mapa se cargará contenido de Google, que puede instalar sus propias cookies. Más información en la <a href="politica-cookies.html">Política de Cookies</a>.</p>
+      <label><input type="checkbox" class="map-consent-remember"> Recordar mi elección para todos los mapas</label>
+      <button type="button" class="btn-primary map-consent-btn">Cargar mapa</button>
+    </div>
   </div>
 
   <div class="info-panel">
@@ -87,5 +93,6 @@
   </div>
 </footer>
 
+<script src="cookies.js"></script>
 </body>
 </html>

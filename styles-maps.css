@@ -148,3 +148,18 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--water); outline
   html { scroll-behavior: auto; }
   *, *::before, *::after { animation-duration: 0.01ms !important; animation-delay: 0s !important; transition-duration: 0.01ms !important; }
 }
+
+/* Aviso previo a cargar Google Maps (consentimiento) */
+.map-consent {
+  min-height: 500px; padding: 2rem;
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1rem;
+  text-align: center; background: var(--steel);
+}
+.map-consent-title {
+  font-size: 0.78rem; letter-spacing: 0.15em; text-transform: uppercase; color: var(--gold);
+}
+.map-consent p { max-width: 460px; color: var(--muted); font-size: 0.9rem; line-height: 1.6; }
+.map-consent p a { color: var(--sky); }
+.map-consent label { color: var(--text); font-size: 0.85rem; display: flex; align-items: center; gap: 0.5rem; cursor: pointer; }
+.map-consent-btn { border: none; cursor: pointer; font-family: 'DM Sans', sans-serif; }
+@media (max-width: 900px) { .map-consent { min-height: 320px; } }
