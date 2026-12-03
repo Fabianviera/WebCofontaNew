@@ -62,8 +62,7 @@
     }
   }
   </script>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&family=DM+Serif+Display:ital@0;1&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="fonts/fonts.css">
   <link rel="stylesheet" href="styles.css">
   <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png?v=2">
   <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png?v=2">
@@ -491,7 +490,8 @@
   <p class="cookie-banner-title">Uso de cookies</p>
   <p>
     Utilizamos cookies técnicas para el funcionamiento de la web y, si lo autoriza,
-    cookies opcionales para recordar preferencias. Puede aceptar o rechazar su uso.
+    cookies opcionales para recordar preferencias y mostrar los mapas de Google Maps.
+    Puede aceptar, rechazar o <a href="politica-cookies.html#preferencias">configurar su elección</a>.
     Más información en nuestra <a href="politica-cookies.html">Política de Cookies</a>.
   </p>
   <div class="cookie-banner-actions">
@@ -500,105 +500,8 @@
   </div>
 </div>
 
+<script src="cookies.js"></script>
 <script>
-  const COOKIE_CONSENT_NAME = 'cofonta_cookie_consent';
-  const OPTIONAL_COOKIE_NAME = 'cofonta_user_preferences';
-
-  const CookieManager = {
-    set(name, value, days, options = {}) {
-      let cookie = encodeURIComponent(name) + '=' + encodeURIComponent(value);
-      if (typeof days === 'number') {
-        const expirationDate = new Date();
-        expirationDate.setTime(expirationDate.getTime() + days * 24 * 60 * 60 * 1000);
-        cookie += '; expires=' + expirationDate.toUTCString();
-      }
-
-      cookie += '; path=' + (options.path || '/');
-      cookie += '; SameSite=' + (options.sameSite || 'Lax');
-
-      if (window.location.protocol === 'https:') {
-        cookie += '; Secure';
-      }
-
-      document.cookie = cookie;
-    },
-
-    get(name) {
-      const encodedName = encodeURIComponent(name) + '=';
-      const cookies = document.cookie.split(';');
-
-      for (let i = 0; i < cookies.length; i += 1) {
-        const cookie = cookies[i].trim();
-        if (cookie.indexOf(encodedName) === 0) {
-          return decodeURIComponent(cookie.substring(encodedName.length));
-        }
-      }
-
-      return null;
-    },
-
-    remove(name, path = '/') {
-      document.cookie = encodeURIComponent(name) + '=; expires=Thu, 01 Jan 1970 00:00:00 GMT; path=' + path + '; SameSite=Lax';
-    }
-  };
-
-  function showCookieBanner() {
-    document.getElementById('cookie-banner').classList.add('show');
-  }
-
-  function hideCookieBanner() {
-    document.getElementById('cookie-banner').classList.remove('show');
-  }
-
-  function applyCookiePreferences(consentValue) {
-    if (consentValue === 'accepted') {
-      // Cookie opcional de ejemplo para almacenar preferencias del usuario.
-      const preferences = {
-        analytics: true,
-        savedAt: new Date().toISOString()
-      };
-      CookieManager.set(OPTIONAL_COOKIE_NAME, JSON.stringify(preferences), 180);
-      return;
-    }
-
-    CookieManager.remove(OPTIONAL_COOKIE_NAME);
-    ['_ga', '_gid', '_gat', '_ga_XXXXXXXXXX'].forEach(function(cookieName) {
-      CookieManager.remove(cookieName);
-    });
-  }
-
-  function saveCookieConsent(consentValue) {
-    CookieManager.set(COOKIE_CONSENT_NAME, consentValue, 365);
-    applyCookiePreferences(consentValue);
-    hideCookieBanner();
-  }
-
-  function initCookieConsent() {
-    const currentConsent = CookieManager.get(COOKIE_CONSENT_NAME);
-
-    if (currentConsent === 'accepted' || currentConsent === 'rejected') {
-      applyCookiePreferences(currentConsent);
-      return;
-    }
-
-    showCookieBanner();
-  }
-
-  document.getElementById('btn-cookies-accept').addEventListener('click', function() {
-    saveCookieConsent('accepted');
-  });
-
-  document.getElementById('btn-cookies-reject').addEventListener('click', function() {
-    saveCookieConsent('rejected');
-  });
-
-  document.getElementById('open-cookie-preferences').addEventListener('click', function(event) {
-    event.preventDefault();
-    showCookieBanner();
-  });
-
-  initCookieConsent();
-
   // Counter animation
   function animateCounter(el) {
     const target = parseFloat(el.dataset.target);

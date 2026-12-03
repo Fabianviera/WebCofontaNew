@@ -4,9 +4,14 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Política de Cookies — COFONTA®</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:wght@300;400;500&family=DM+Serif+Display:ital@1&display=swap" rel="stylesheet">
+  <meta name="description" content="Política de cookies de COFONTA, S.L.: qué cookies utiliza esta web, para qué sirven y cómo configurar o retirar su consentimiento.">
+  <link rel="canonical" href="https://cofonta.com/politica-cookies.html">
+  <link rel="stylesheet" href="fonts/fonts.css">
   <link rel="stylesheet" href="styles-legal.css">
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png?v=2">
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png?v=2">
+  <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png?v=2">
+  <link rel="manifest" href="/site.webmanifest?v=2">
 </head>
 <body>
 
@@ -22,7 +27,7 @@
 <div class="page-hero">
   <p class="page-eyebrow">Navegación y privacidad</p>
   <h1>Política de <em>Cookies</em></h1>
-  <p class="page-updated">Última actualización: noviembre de 2026 · Conforme a la Directiva 2009/136/CE, el RGPD y la Guía sobre el uso de las cookies de la AEPD (2023)</p>
+  <p class="page-updated">Última actualización: diciembre de 2026 · Conforme a la Directiva 2009/136/CE, el RGPD y la Guía sobre el uso de las cookies de la AEPD (2023)</p>
 </div>
 
 <div class="legal-body">
@@ -67,7 +72,7 @@
         <td data-label="Cookie">cofonta_cookie_consent</td>
         <td data-label="Tipo"><span class="cookie-type ct-necesaria">Necesaria</span></td>
         <td data-label="Titular">Propia</td>
-        <td data-label="Finalidad">Guarda las preferencias de consentimiento de cookies del usuario para no mostrar el banner repetidamente.</td>
+        <td data-label="Finalidad">Guarda la elección del usuario sobre cada categoría de cookies (preferencias y mapas) para no mostrar el banner repetidamente.</td>
         <td data-label="Duración">12 meses</td>
       </tr>
       <tr>
@@ -84,32 +89,43 @@
     </div>
 
     <h3>Contenido de terceros: Google Maps</h3>
-    <p>Las páginas de ubicación de nuestras instalaciones (oficina, almacén y tienda) incluyen un mapa insertado de <strong>Google Maps</strong>, servicio prestado por Google Ireland Limited. Al cargarse el mapa, Google puede instalar o leer cookies propias en el dispositivo del usuario, que quedan bajo su responsabilidad. COFONTA, S.L. no tiene acceso a la información que recogen. Puede consultar su uso en la <a href="https://policies.google.com/technologies/cookies?hl=es" target="_blank" rel="noopener">Política de cookies de Google</a>.</p>
+    <p>Las páginas de ubicación de nuestras instalaciones (oficina, almacén y tienda) incluyen un mapa insertado de <strong>Google Maps</strong>, servicio prestado por Google Ireland Limited. El mapa <strong>no se carga hasta que usted lo autoriza</strong>, bien pulsando «Cargar mapa» en la propia página, bien activando la categoría «Mapas de Google Maps» en el centro de preferencias. Al cargarse el mapa, Google puede instalar o leer cookies propias en el dispositivo del usuario, que quedan bajo su responsabilidad. COFONTA, S.L. no tiene acceso a la información que recogen. Puede consultar su uso en la <a href="https://policies.google.com/technologies/cookies?hl=es" target="_blank" rel="noopener">Política de cookies de Google</a>.</p>
   </div>
 
   <div class="legal-section">
     <h2>4. Gestión del consentimiento</h2>
     <p>Conforme a la normativa aplicable y a la Guía sobre el uso de las cookies publicada por la AEPD en 2023, las cookies que no sean estrictamente necesarias requieren el <strong>consentimiento previo, libre, específico, informado e inequívoco</strong> del usuario antes de instalarse en su dispositivo.</p>
     <p>Al acceder por primera vez a este Sitio Web, se muestra un panel de gestión de cookies donde puede aceptar o rechazar el uso de las cookies que no son estrictamente necesarias. Su elección queda guardada durante 12 meses, tras los cuales se le solicitará de nuevo.</p>
-    <p>Puede modificar o retirar su consentimiento en cualquier momento desde el panel de preferencias de cookies, mediante el enlace «Configurar cookies» situado en el pie de la página de inicio.</p>
+    <p>Puede modificar o retirar su consentimiento en cualquier momento desde el panel de preferencias de cookies, desde el centro de preferencias que aparece a continuación o mediante el enlace «Configurar cookies» situado en el pie de la página de inicio.</p>
 
-    <div class="consent-panel">
-      <h3 style="font-size:0.78rem; letter-spacing:0.15em; text-transform:uppercase; color:var(--gold); margin-bottom:1rem;">Centro de preferencias de cookies</h3>
+    <form class="consent-panel" id="consent-form" aria-labelledby="preferencias">
+      <h3 id="preferencias" class="consent-title">Centro de preferencias de cookies</h3>
       <div class="consent-row">
-        <div class="consent-label">
+        <label class="consent-label" for="c-necesarias">
           Cookies estrictamente necesarias
-          <span>Siempre activas — no requieren consentimiento</span>
-        </div>
-        <div class="toggle toggle-on">Siempre activadas</div>
+          <span>Guardan su elección sobre las cookies. Siempre activas — no requieren consentimiento.</span>
+        </label>
+        <input type="checkbox" class="consent-switch" id="c-necesarias" checked disabled>
       </div>
       <div class="consent-row">
-        <div class="consent-label">
+        <label class="consent-label" for="c-preferencias">
           Cookies de preferencias
-          <span>Recuerdan sus preferencias de navegación — solo si las acepta</span>
-        </div>
-        <div class="toggle toggle-off">Opcional</div>
+          <span>Recuerdan sus preferencias de navegación (cookie <code>cofonta_user_preferences</code>).</span>
+        </label>
+        <input type="checkbox" class="consent-switch" id="c-preferencias" name="preferencias">
       </div>
-    </div>
+      <div class="consent-row">
+        <label class="consent-label" for="c-mapas">
+          Mapas de Google Maps (terceros)
+          <span>Muestra automáticamente los mapas de nuestras ubicaciones. Google puede instalar sus propias cookies.</span>
+        </label>
+        <input type="checkbox" class="consent-switch" id="c-mapas" name="mapas">
+      </div>
+      <div class="consent-actions">
+        <button type="submit" class="consent-save">Guardar preferencias</button>
+        <span id="consent-status" class="consent-status" role="status" aria-live="polite"></span>
+      </div>
+    </form>
   </div>
 
   <div class="legal-section">
@@ -151,5 +167,6 @@
   </div>
 </footer>
 
+<script src="cookies.js"></script>
 </body>
 </html>

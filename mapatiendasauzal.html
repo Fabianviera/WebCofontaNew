@@ -4,9 +4,14 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Ubicación Tienda El Sauzal — COFONTA®</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:wght@300;400;500&family=DM+Serif+Display:ital@1&display=swap" rel="stylesheet">
+  <meta name="description" content="Tienda y showroom de COFONTA en El Sauzal (Tenerife): griferías, sanitarios y calefacción. Dirección, teléfono, horario y cómo llegar.">
+  <link rel="canonical" href="https://cofonta.com/mapatiendasauzal.html">
+  <link rel="stylesheet" href="fonts/fonts.css">
   <link rel="stylesheet" href="styles-maps.css">
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png?v=2">
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png?v=2">
+  <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png?v=2">
+  <link rel="manifest" href="/site.webmanifest?v=2">
 </head>
 <body>
 
@@ -30,11 +35,12 @@
 <div class="main">
 
   <div class="map-container">
-    <iframe
-      src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d4196.791687193364!2d-16.42306!3d28.47289!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0xc41d3bf815b31b1%3A0xfe5ed9c24fbde8!2sCofonta%20Tienda!5e1!3m2!1ses!2sie!4v1773412452377!5m2!1ses!2sie"
-      allowfullscreen loading="lazy"
-      title="Mapa tienda COFONTA en El Sauzal">
-    </iframe>
+    <div class="map-consent" data-map-src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d4196.791687193364!2d-16.42306!3d28.47289!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0xc41d3bf815b31b1%3A0xfe5ed9c24fbde8!2sCofonta%20Tienda!5e1!3m2!1ses!2sie!4v1773412452377!5m2!1ses!2sie" data-map-title="Mapa tienda COFONTA en El Sauzal">
+      <p class="map-consent-title">Mapa de Google Maps</p>
+      <p>Para mostrar el mapa se cargará contenido de Google, que puede instalar sus propias cookies. Más información en la <a href="politica-cookies.html">Política de Cookies</a>.</p>
+      <label><input type="checkbox" class="map-consent-remember"> Recordar mi elección para todos los mapas</label>
+      <button type="button" class="btn-primary map-consent-btn">Cargar mapa</button>
+    </div>
   </div>
 
   <div class="info-panel">
@@ -87,5 +93,6 @@
   </div>
 </footer>
 
+<script src="cookies.js"></script>
 </body>
 </html>
